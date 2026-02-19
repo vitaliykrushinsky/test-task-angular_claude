@@ -8,6 +8,7 @@
       <app-form-card
         [cardForm]="group"
         [cardIndex]="$index"
+        [submitAttempted]="submitAttempted()"
         (remove)="removeForm($index)"
       />
     }

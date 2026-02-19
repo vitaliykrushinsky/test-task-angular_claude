@@ -12,8 +12,16 @@
     [id]="'country-' + cardIndex()"
     type="text"
     formControlName="country"
-    class="form-control mb-3"
+    autocomplete="off"
+    [ngbTypeahead]="searchCountry"
+    [class.is-invalid]="cardForm().get('country')?.invalid && (cardForm().get('country')?.touched || submitAttempted())"
+    class="form-control"
   />
+  @if (cardForm().get('country')?.invalid && (cardForm().get('country')?.touched || submitAttempted())) {
+    <div class="invalid-feedback d-block mb-2" role="alert">Must be a valid country.</div>
+  } @else {
+    <div class="mb-3"></div>
+  }
 
   <label [for]="'username-' + cardIndex()" class="form-label">Username</label>
   <input
