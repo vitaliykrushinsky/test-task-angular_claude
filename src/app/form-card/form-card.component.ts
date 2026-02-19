@@ -19,6 +19,7 @@ export class FormCardComponent {
   readonly cardForm = input.required<FormGroup>();
   readonly cardIndex = input.required<number>();
   readonly submitAttempted = input(false);
+  readonly isSubmitting = input(false);
   readonly remove = output<void>();
 
   private readonly countries = Object.values(Country);

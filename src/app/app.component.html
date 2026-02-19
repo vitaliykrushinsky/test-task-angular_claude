@@ -1,12 +1,17 @@
 <div class="p-4">
   <div class="d-flex align-items-center gap-3 mb-4">
-    <button type="button" class="btn btn-primary" (click)="submitAll()">
-      Submit all forms
-    </button>
-    @if (invalidFormsCount() > 0) {
-      <span class="badge bg-danger fs-6" aria-live="polite">
-        {{ invalidFormsCount() }} invalid
-      </span>
+    @if (isSubmitting()) {
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      <span class="countdown" aria-live="polite" aria-atomic="true">{{ countdown() }}s</span>
+    } @else {
+      <button type="button" class="btn btn-primary" (click)="submitAll()">
+        Submit all forms
+      </button>
+      @if (invalidFormsCount() > 0) {
+        <span class="badge bg-danger fs-6" aria-live="polite">
+          {{ invalidFormsCount() }} invalid
+        </span>
+      }
     }
   </div>
 
@@ -16,11 +21,12 @@
         [cardForm]="group"
         [cardIndex]="$index"
         [submitAttempted]="submitAttempted()"
+        [isSubmitting]="isSubmitting()"
         (remove)="removeForm($index)"
       />
     }
 
-    @if (forms.length < maxForms) {
+    @if (forms.length < maxForms && !isSubmitting()) {
       <button type="button" class="add-card-btn" (click)="addForm()" aria-label="Add new form card">
         <span class="add-card-btn__circle" aria-hidden="true">+</span>
       </button>

@@ -6,6 +6,7 @@
         type="button"
         class="form-card__remove"
         (click)="remove.emit()"
+        [disabled]="isSubmitting()"
         aria-label="Remove card"
       >x</button>
     </div>

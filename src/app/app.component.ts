@@ -15,12 +15,15 @@ import {
   ValidationErrors,
   ValidatorFn,
 } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, Subscription, interval } from 'rxjs';
+import { take } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { Country } from './shared/enum/country';
-import { CheckUserResponseData } from './shared/interface/responses';
+import { CheckUserResponseData, SubmitFormResponseData } from './shared/interface/responses';
 import { UsernameValidatorService } from './shared/validators/username.validator.service';
+
+const COUNTDOWN_SECONDS = 5;
 
 function countryValidator(): ValidatorFn {
   const valid = new Set<string>(Object.values(Country));
@@ -52,11 +55,19 @@ export class AppComponent implements OnInit {
 
   readonly maxForms = 10;
   readonly submitAttempted = signal(false);
+  readonly isSubmitting = signal(false);
+  readonly countdown = signal(0);
   readonly invalidFormsCount = signal(0);
   readonly forms: FormArray = this.fb.array([this.createFormGroup()]);
 
+  private countdownSub: Subscription | null = null;
+
   get formGroups(): FormGroup[] {
     return this.forms.controls as FormGroup[];
+  }
+
+  constructor() {
+    this.destroyRef.onDestroy(() => this.countdownSub?.unsubscribe());
   }
 
   ngOnInit(): void {
@@ -81,20 +92,50 @@ export class AppComponent implements OnInit {
   submitAll(): void {
     this.submitAttempted.set(true);
     if (this.forms.invalid) return;
-    console.log('Submitting all forms:', this.forms.value);
+
+    this.isSubmitting.set(true);
+    this.forms.disable();
+    this.countdown.set(COUNTDOWN_SECONDS);
+
+    this.countdownSub = interval(1000)
+      .pipe(take(COUNTDOWN_SECONDS))
+      .subscribe({
+        next: () => this.countdown.update(c => c - 1),
+        complete: () => this.onCountdownComplete(),
+      });
+  }
+
+  cancel(): void {
+    this.countdownSub?.unsubscribe();
+    this.countdownSub = null;
+    this.isSubmitting.set(false);
+    this.countdown.set(0);
+    this.forms.enable();
   }
 
   checkUser(username: string): Observable<CheckUserResponseData> {
     return this.http.post<CheckUserResponseData>('/api/checkUsername', { username });
   }
 
+  private onCountdownComplete(): void {
+    const formValues = this.forms.getRawValue();
+
+    this.http.post<SubmitFormResponseData>('/api/submitForm', { forms: formValues })
+      .subscribe(res => console.log('Submit response:', res));
+
+    this.countdownSub = null;
+    this.isSubmitting.set(false);
+    this.countdown.set(0);
+    this.submitAttempted.set(false);
+    this.forms.clear();
+    this.forms.push(this.createFormGroup());
+  }
+
   private createFormGroup(): FormGroup {
-    return this.fb.group(
-      {
-        country: ['', countryValidator()],
-        username: ['', [], [this.usernameValidator.validate()]],
-        birthday: ['', birthdayValidator()],
-      },
-    );
+    return this.fb.group({
+      country: ['', countryValidator()],
+      username: ['', [], [this.usernameValidator.validate()]],
+      birthday: ['', birthdayValidator()],
+    });
   }
 }
