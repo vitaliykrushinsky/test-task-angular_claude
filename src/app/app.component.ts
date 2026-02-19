@@ -50,6 +50,7 @@ export class AppComponent implements OnInit {
   private readonly usernameValidator = inject(UsernameValidatorService);
   private readonly destroyRef = inject(DestroyRef);
 
+  readonly maxForms = 10;
   readonly submitAttempted = signal(false);
   readonly invalidFormsCount = signal(0);
   readonly forms: FormArray = this.fb.array([this.createFormGroup()]);
@@ -69,6 +70,7 @@ export class AppComponent implements OnInit {
   }
 
   addForm(): void {
+    if (this.forms.length >= this.maxForms) return;
     this.forms.push(this.createFormGroup());
   }
 

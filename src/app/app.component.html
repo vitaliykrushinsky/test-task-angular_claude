@@ -20,8 +20,10 @@
       />
     }
 
-    <button type="button" class="add-card-btn" (click)="addForm()" aria-label="Add new form card">
-      <span class="add-card-btn__circle" aria-hidden="true">+</span>
-    </button>
+    @if (forms.length < maxForms) {
+      <button type="button" class="add-card-btn" (click)="addForm()" aria-label="Add new form card">
+        <span class="add-card-btn__circle" aria-hidden="true">+</span>
+      </button>
+    }
   </div>
 </div>
