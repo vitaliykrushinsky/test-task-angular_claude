@@ -1,0 +1,30 @@
+.add-card-btn {
+  width: 280px;
+  min-height: 236px;
+  border: 2px dashed #b0bec5;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f5f7fa, #e8ecf0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: linear-gradient(145deg, #edf0f4, #dde3ea);
+  }
+
+  &__circle {
+    width: 48px;
+    height: 48px;
+    border: 2px dashed #4a90d9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4a90d9;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+  }
+}

@@ -1,0 +1,28 @@
+.form-card {
+  width: 280px;
+  padding: 1.25rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  &__remove {
+    background: none;
+    border: none;
+    padding: 0 4px;
+    line-height: 1;
+    color: #6b7280;
+    cursor: pointer;
+    font-size: 14px;
+
+    &:hover {
+      color: #111827;
+    }
+  }
+}

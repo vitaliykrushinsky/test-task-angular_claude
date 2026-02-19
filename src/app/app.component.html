@@ -1,0 +1,19 @@
+<div class="p-4">
+  <button type="button" class="btn btn-primary mb-4" (click)="submitAll()">
+    Submit all forms
+  </button>
+
+  <div class="d-flex flex-wrap gap-3">
+    @for (group of formGroups; track $index) {
+      <app-form-card
+        [cardForm]="group"
+        [cardIndex]="$index"
+        (remove)="removeForm($index)"
+      />
+    }
+
+    <button type="button" class="add-card-btn" (click)="addForm()" aria-label="Add new form card">
+      <span class="add-card-btn__circle" aria-hidden="true">+</span>
+    </button>
+  </div>
+</div>

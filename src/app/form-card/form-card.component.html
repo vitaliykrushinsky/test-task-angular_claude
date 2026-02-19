@@ -1,0 +1,33 @@
+<div class="form-card" [formGroup]="cardForm()">
+  <div class="form-card__header">
+    <label [for]="'country-' + cardIndex()" class="form-label mb-0">Country</label>
+    <button
+      type="button"
+      class="form-card__remove"
+      (click)="remove.emit()"
+      aria-label="Remove card"
+    >x</button>
+  </div>
+  <input
+    [id]="'country-' + cardIndex()"
+    type="text"
+    formControlName="country"
+    class="form-control mb-3"
+  />
+
+  <label [for]="'username-' + cardIndex()" class="form-label">Username</label>
+  <input
+    [id]="'username-' + cardIndex()"
+    type="text"
+    formControlName="username"
+    class="form-control mb-3"
+  />
+
+  <label [for]="'birthday-' + cardIndex()" class="form-label">Birthday</label>
+  <input
+    [id]="'birthday-' + cardIndex()"
+    type="date"
+    formControlName="birthday"
+    class="form-control"
+  />
+</div>
