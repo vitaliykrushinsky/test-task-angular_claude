@@ -5,11 +5,12 @@ import { Observable } from 'rxjs';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators';
 
 import { Country } from '../shared/enum/country';
+import { ValidationMessageDirective } from '../shared/directives/validation-message.directive';
 
 @Component({
   selector: 'app-form-card',
   standalone: true,
-  imports: [ReactiveFormsModule, NgbTypeaheadModule],
+  imports: [ReactiveFormsModule, NgbTypeaheadModule, ValidationMessageDirective],
   templateUrl: './form-card.component.html',
   styleUrl: './form-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

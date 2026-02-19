@@ -1,41 +1,47 @@
 <div class="form-card" [formGroup]="cardForm()">
-  <div class="form-card__header">
-    <label [for]="'country-' + cardIndex()" class="form-label mb-0">Country</label>
-    <button
-      type="button"
-      class="form-card__remove"
-      (click)="remove.emit()"
-      aria-label="Remove card"
-    >x</button>
+  <div class="mb-3">
+    <div class="form-card__header">
+      <label [for]="'country-' + cardIndex()" class="form-label mb-0">Country</label>
+      <button
+        type="button"
+        class="form-card__remove"
+        (click)="remove.emit()"
+        aria-label="Remove card"
+      >x</button>
+    </div>
+    <input
+      [id]="'country-' + cardIndex()"
+      type="text"
+      formControlName="country"
+      autocomplete="off"
+      [ngbTypeahead]="searchCountry"
+      [appValidationMessage]="'Please provide a correct Country'"
+      [submitAttempted]="submitAttempted()"
+      class="form-control"
+    />
   </div>
-  <input
-    [id]="'country-' + cardIndex()"
-    type="text"
-    formControlName="country"
-    autocomplete="off"
-    [ngbTypeahead]="searchCountry"
-    [class.is-invalid]="cardForm().get('country')?.invalid && (cardForm().get('country')?.touched || submitAttempted())"
-    class="form-control"
-  />
-  @if (cardForm().get('country')?.invalid && (cardForm().get('country')?.touched || submitAttempted())) {
-    <div class="invalid-feedback d-block mb-2" role="alert">Must be a valid country.</div>
-  } @else {
-    <div class="mb-3"></div>
-  }
 
-  <label [for]="'username-' + cardIndex()" class="form-label">Username</label>
-  <input
-    [id]="'username-' + cardIndex()"
-    type="text"
-    formControlName="username"
-    class="form-control mb-3"
-  />
+  <div class="mb-3">
+    <label [for]="'username-' + cardIndex()" class="form-label">Username</label>
+    <input
+      [id]="'username-' + cardIndex()"
+      type="text"
+      formControlName="username"
+      [appValidationMessage]="'Please provide a correct Username'"
+      [submitAttempted]="submitAttempted()"
+      class="form-control"
+    />
+  </div>
 
-  <label [for]="'birthday-' + cardIndex()" class="form-label">Birthday</label>
-  <input
-    [id]="'birthday-' + cardIndex()"
-    type="date"
-    formControlName="birthday"
-    class="form-control"
-  />
+  <div>
+    <label [for]="'birthday-' + cardIndex()" class="form-label">Birthday</label>
+    <input
+      [id]="'birthday-' + cardIndex()"
+      type="date"
+      formControlName="birthday"
+      [appValidationMessage]="'Please provide a correct Birthday'"
+      [submitAttempted]="submitAttempted()"
+      class="form-control"
+    />
+  </div>
 </div>
